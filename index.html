@@ -94,6 +94,13 @@ th { font-family: var(--font-display); text-transform: uppercase; letter-spacing
 td.r, th.r { text-align: right; font-variant-numeric: tabular-nums; }
 tr:last-child td { border-bottom: 0; }
 td strong { font-family: var(--font-display); font-size: 1.1rem; }
+th .sort { all: unset; cursor: pointer; display: inline-flex; align-items: center; gap: 4px; font: inherit; text-transform: inherit; letter-spacing: inherit; color: inherit; white-space: nowrap; }
+th .sort span { font-size: .75rem; opacity: .45; }
+th .sort.on { color: var(--ink); }
+th .sort.on span { opacity: 1; color: var(--accent); }
+th .sort:hover { color: var(--ink); }
+th .sort:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; border-radius: 2px; }
+th.r .sort { justify-content: flex-end; }
 
 .areas { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 16px; }
 .area { background: var(--surface); border: 1px solid var(--line); border-radius: 6px; padding: 18px; display: grid; gap: 10px; align-content: start; min-width: 0; }
@@ -143,11 +150,10 @@ td strong { font-family: var(--font-display); font-size: 1.1rem; }
 
 <section class="section" aria-labelledby="h-table">
   <h2 id="h-table">Alle Zahlen</h2>
+  <p class="intro">Spaltenkopf antippen, um danach zu sortieren. Nochmal antippen dreht die Reihenfolge um. Bei der Höhe zählt der höchste Punkt.</p>
   <div class="table-wrap">
     <table>
-      <thead><tr>
-        <th>Gebiet</th><th class="r">Pisten-km</th><th>Höhe</th><th class="r">Skipass</th><th class="r">Unterkunft p. P.</th><th class="r">Fahrt p. P.</th><th class="r">Summe p. P.</th><th class="r">Summe 4 Pers.</th><th>Fahrzeit</th>
-      </tr></thead>
+      <thead><tr id="thead-row"></tr></thead>
       <tbody id="tbody"></tbody>
     </table>
   </div>
@@ -277,10 +283,6 @@ sorted.forEach(a => {
   row.appendChild(el("div", "total num", `${eur(round(a.total))}${est}<small>${eur(round(a.total * 4))} für 4</small>`));
   rank.appendChild(row);
 
-  const tr = el("tr");
-  tr.innerHTML = `<td><strong>${a.name}</strong></td><td class="r">${a.km}</td><td>${a.alt}</td><td class="r">${eur(a.pass)}${est}</td><td class="r">${eur(a.stay)}</td><td class="r">${eur(a.drive)}</td><td class="r"><strong>${eur(round(a.total))}</strong></td><td class="r">${eur(round(a.total * 4))}</td><td${a.over ? ' style="color:var(--warn)"' : ""}>${a.time}</td>`;
-  tbody.appendChild(tr);
-
   const card = el("article", "area");
   card.appendChild(el("header", "", `<h3>${a.name}</h3><span class="num" style="font-family:var(--font-display);font-size:1.3rem;font-weight:700">${eur(round(a.total))}</span>`));
   card.appendChild(el("div", "chips", a.chips.map(([t, c]) => `<span class="chip ${c}">${t}</span>`).join("")));
@@ -291,6 +293,47 @@ sorted.forEach(a => {
   card.appendChild(el("ul", "", a.stays.map(([n, u, p]) => `<li><a href="${u}">${n}</a> · <span class="num">${p}</span></li>`).join("")));
   cards.appendChild(card);
 });
+
+const firstNum = s => parseFloat(s.replace(",", ".").match(/\d+(\.\d+)?/)[0]);
+const topAlt = s => parseInt(s.split("–").pop().replace(/\D/g, ""), 10);
+const COLS = [
+  { key: "name", label: "Gebiet", text: true, val: a => a.name, cell: a => `<strong>${a.name}</strong>` },
+  { key: "km", label: "Pisten-km", r: true, val: a => firstNum(a.km), cell: a => a.km },
+  { key: "alt", label: "Höhe", val: a => topAlt(a.alt), cell: a => a.alt },
+  { key: "pass", label: "Skipass", r: true, val: a => a.pass, cell: a => eur(a.pass) + (a.passEst ? EST : "") },
+  { key: "stay", label: "Unterkunft p. P.", r: true, val: a => a.stay, cell: a => eur(a.stay) },
+  { key: "drive", label: "Fahrt p. P.", r: true, val: a => a.drive, cell: a => eur(a.drive) },
+  { key: "total", label: "Summe p. P.", r: true, val: a => a.total, cell: a => `<strong>${eur(round(a.total))}</strong>` },
+  { key: "total4", label: "Summe 4 Pers.", r: true, val: a => a.total, cell: a => eur(round(a.total * 4)) },
+  { key: "time", label: "Fahrzeit", val: a => firstNum(a.time), cell: a => a.time }
+];
+const sortState = { key: "total", dir: 1 };
+const theadRow = document.getElementById("thead-row");
+
+function renderTable() {
+  const col = COLS.find(c => c.key === sortState.key);
+  const rows = [...sorted].sort((x, y) => {
+    const a = col.val(x), b = col.val(y);
+    return (col.text ? a.localeCompare(b, "de") : a - b) * sortState.dir;
+  });
+  theadRow.innerHTML = COLS.map(c => {
+    const active = c.key === sortState.key;
+    const aria = active ? (sortState.dir === 1 ? "ascending" : "descending") : "none";
+    const arrow = active ? (sortState.dir === 1 ? "▲" : "▼") : "↕";
+    return `<th class="${c.r ? "r" : ""}" aria-sort="${aria}"><button type="button" class="sort${active ? " on" : ""}" data-key="${c.key}">${c.label}<span aria-hidden="true">${arrow}</span></button></th>`;
+  }).join("");
+  tbody.innerHTML = rows.map(a => `<tr>${COLS.map(c => `<td class="${c.r ? "r" : ""}"${c.key === "time" && a.over ? ' style="color:var(--warn)"' : ""}>${c.cell(a)}</td>`).join("")}</tr>`).join("");
+}
+theadRow.addEventListener("click", e => {
+  const btn = e.target.closest("button.sort");
+  if (!btn) return;
+  const key = btn.dataset.key;
+  sortState.dir = sortState.key === key ? -sortState.dir : 1;
+  sortState.key = key;
+  renderTable();
+  theadRow.querySelector(`button[data-key="${key}"]`).focus();
+});
+renderTable();
 </script>
 </body>
 </html>
