@@ -180,7 +180,7 @@ td strong { font-family: var(--font-display); font-size: 1.1rem; }
   <ul>
     <li>Ein Auto für 4 Personen, 7 l/100 km, 2,20 €/l. Hin- und Rückfahrt plus tägliche Fahrten zum Lift.</li>
     <li>Österreich-Vignette 10 Tage 12,80 €. Für Livigno und Bormio dazu Munt-la-Schera-Tunnel 35 CHF hin und zurück (online), abzüglich ca. 30 € Ersparnis durch zollfreies Tanken in Livigno.</li>
-    <li>Skipass: Erwachsenenpreis für 5 Tage ab 18.12., online wo günstiger. Kaunertal gibt es nur als „5 in 6“, online ab 249 € (dynamisch, nicht stornierbar).</li>
+    <li>Skipass: Erwachsenenpreis für 5 Tage ab 18.12., online wo günstiger. Pitztal als „5 in 6“ mit Start am Anreisetag 17.12. (Preis aus dem Online-Shop, dynamisch, ohne Stornogarantie nicht erstattbar).</li>
     <li>Unterkunft: günstigstes freies Angebot für 4 Erwachsene vom 17.–23.12. (Booking ohne Login, Airbnb, Stand 08.12.). Mit Booking-Login oft 10–15 % weniger. Kurtaxe und Endreinigung können noch dazukommen. Die Verfügbarkeit ist knapp, in Pfunds war schon 91 % ausgebucht.</li>
     <li>Fahrzeiten mit realistischem Verkehr, keine Pausen. Bormio und Livigno liegen über der 8–9-Stunden-Grenze.</li>
     <li>Seit dem 26.11. gab es nirgends Neuschnee. Vor der Abfahrt Schneebericht und Webcams prüfen.</li>
@@ -217,9 +217,9 @@ const areas = [
     facts: "Bormio-Skipass gilt auch in Santa Caterina. Der Alta-Valtellina-Pass mit Livigno kostet für diese Tage 319 €. Anfahrt über Ofenpass, Livigno und Foscagno.",
     stays: [["Wohnung in Oga (Airbnb)", "https://www.airbnb.de/rooms/2642701", "569 €"], ["Zweizimmerwohnung Cepina (Airbnb)", "https://www.airbnb.de/rooms/782633093085368468", "640 €"], ["San Pietro Mountain Flat (Airbnb)", "https://www.airbnb.de/rooms/1614533941716143113", "656 €"]],
     maps: [["Bormio", SR("bormio-cima-bianca")], ["Santa Caterina", SR("santa-caterina-valfurva")], ["Offizielle Karte", "https://www.bormio.eu/en/brochure/skiing-map-summer-and-winter", true]] },
-  { name: "Kaunertal + Pitztal", short: "Österreich · Tirol", km: "100+", alt: "1.350–3.440 m", pass: 249, passEst: true, stay: 232, drive: 63, time: "≈ 7,5 h",
-    chips: [["zwei Gletscher", "good"], ["Online-Preis „ab“", "warn"], ["kein Saisonwechsel", "good"]],
-    facts: "Kaunertal-Pass „5 in 6“, gilt auch am Pitztaler Gletscher und Rifflsee. Einheitstarif die ganze Saison, Kasse 355 €. Weite Wege vom Tal zum Gletscher.",
+  { name: "Pitztaler Gletscher + Rifflsee", short: "Österreich · Tirol", km: "≈ 67", alt: "1.628–3.440 m", pass: 290, stay: 232, drive: 63, time: "≈ 7,5 h",
+    chips: [["Start 17.12. = 290 €", "good"], ["nur 1 Tag Kaunertal", "warn"], ["Gletscher bis 3.440 m", "good"]],
+    facts: "Pitztal-Pass „5 in 6“ mit Start 17.12. (Anreisetag als freier Tag, Skitage 18.–22.12.): 290 € im Online-Shop, Start 18.12. wäre 319 €. Enthält nur 1 Tag in einem Partnergebiet. Der Kaunertal-Pass kostet ab 17.12. 286 €, gilt aber nur 1 Tag im Pitztal. Ohne Stornogarantie nicht erstattbar.",
     stays: [["Haus Deutschmann, Wenns (2 SZ)", "https://www.booking.com/hotel/at/haus-deutschmann.de.html", "928 €"], ["Chalet Auszeit, Arzl (2 SZ)", "https://www.booking.com/hotel/at/chalet-auszeit.de.html", "986 €"], ["Apart Bair, Wenns (2 SZ)", "https://www.booking.com/hotel/at/apart-bair.de.html", "996 €"]],
     maps: [["Kaunertaler Gletscher", SR("kaunertal-glacier-kaunertaler-gletscher")], ["Pitztaler Gletscher", SR("pitztal-glacier-pitztaler-gletscher")]] },
   { name: "Nauders + Schöneben + Watles", short: "Österreich / Südtirol", km: "≈ 150", alt: "1.400–2.850 m", pass: 238, passEst: true, stay: 264, drive: 59, time: "8–8,5 h",
