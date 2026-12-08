@@ -128,7 +128,7 @@ td strong { font-family: var(--font-display); font-size: 1.1rem; }
   </div>
 </header>
 
-<p class="intro">Sieben Skigebiete im Vergleich: was die Woche pro Person kostet, wenn man den 5-Tage-Skipass, die günstigste freie Unterkunft für genau diese Daten und die Fahrt zusammenrechnet. In den meisten Gebieten endet die Vorsaison am 18.12., der erste Skitag. Österreich rechnet dann einen tageweisen Mischpreis, Livigno den Preis der Periode mit den meisten Tagen. Preise mit <span class="est">≈</span> sind geschätzt, weil die Regel nicht veröffentlicht ist.</p>
+<p class="intro">Sieben Skigebiete (Serfaus in zwei Wohnvarianten) im Vergleich: was die Woche pro Person kostet, wenn man den 5-Tage-Skipass, die günstigste freie Unterkunft für genau diese Daten und die Fahrt zusammenrechnet. In den meisten Gebieten endet die Vorsaison am 18.12., der erste Skitag. Österreich rechnet dann einen tageweisen Mischpreis, Livigno den Preis der Periode mit den meisten Tagen. Preise mit <span class="est">≈</span> sind geschätzt, weil die Regel nicht veröffentlicht ist.</p>
 
 <section class="section" aria-labelledby="h-rank">
   <h2 id="h-rank">Gesamtkosten pro Person</h2>
@@ -246,6 +246,11 @@ const areas = [
     chips: [["Mischpreis mit Gästekarte", "warn"], ["84 km offen", "good"], ["Unterkunft teuer", "warn"]],
     facts: "Preis per offiziellem Rechner geprüft. Gästekarte nur bei Unterkunft in Serfaus, Fiss oder Ladis, ohne Karte 353,50 €.",
     stays: [["Blockhaus Kathrein, Ladis (2 SZ)", "https://www.booking.com/hotel/at/blockhaus.de.html", "1.685 €"], ["wolf.tirol, Ladis", "https://www.booking.com/hotel/at/georgs-appartements.de.html", "2.068 €"], ["Luxapart Haus 2, Ladis", "https://www.booking.com/hotel/at/luxapart-haus-2-ladis.de.html", "2.219 €"]],
+    maps: [["Live-Pistenplan (offiziell)", "https://www.serfaus-fiss-ladis.at/en/winter/piste-map", true], ["Serfaus-Fiss-Ladis", SR("serfaus-fiss-ladis")]] },
+  { name: "Serfaus-Fiss-Ladis · Hochgallmigg", short: "Wohnen außerhalb, ohne Gästekarte", km: "≈ 200", alt: "1.200–2.828 m", pass: 353.5, stay: 186, drive: 62, time: "≈ 7,5 h",
+    chips: [["größtes Gebiet", "good"], ["25–30 min zum Lift", "warn"], ["nicht stornierbar", "warn"]],
+    facts: "Ferienwohnung in Hochgallmigg über Fließ, von euch gefunden. Ohne Gästekarte kostet der Pass 353,50 € (Mischpreis, offizieller Rechner), die Wohnung ist aber viel billiger als in den drei Orten. Steile Bergstraße, Schneeketten mitnehmen.",
+    stays: [["Apartment in Hochgallmigg near Ski Lift (1 SZ + 2 Schlafsofas, 9,4)", "https://www.booking.com/hotel/at/modern-apartment-in-hochgallmigg-with-balcony.de.html", "744 €"]],
     maps: [["Live-Pistenplan (offiziell)", "https://www.serfaus-fiss-ladis.at/en/winter/piste-map", true], ["Serfaus-Fiss-Ladis", SR("serfaus-fiss-ladis")]] }
 ];
 
