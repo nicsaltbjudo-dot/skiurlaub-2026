@@ -1,0 +1,291 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Kostenvergleich Skiwoche 17.–23.12.2026 für 4 Personen: Skipass, Unterkunft, Fahrt und Pistenpläne.">
+<style>
+*,*::before,*::after{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0}
+img{max-width:100%}
+[hidden]{display:none!important}
+</style>
+<title>Skiwoche Dezember 2026</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700&family=Barlow:wght@400;500;600&display=swap">
+<style>
+/* Layout: Pistentafel-Optik. Kopf wie ein Liftschild, darunter Ranking mit gestapelten Kostenbalken, dann Gebietskarten mit Pistenplänen und der Favoriten-Abgleich. */
+:root {
+  --bg: #f3f6f9;
+  --surface: #ffffff;
+  --ink: #14212e;
+  --muted: #5a6b7c;
+  --line: #d6dee6;
+  --accent: #c8262f;
+  --pass: #1f5fa8;
+  --stay: #6f8fb0;
+  --drive: #b9c7d6;
+  --good: #1e7a4c;
+  --warn: #a8670a;
+  --sign: #14212e;
+  --sign-fg: #f3f6f9;
+  --font-display: "Barlow Condensed", "Arial Narrow", system-ui, sans-serif;
+  --font-body: "Barlow", system-ui, -apple-system, "Segoe UI", sans-serif;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #0d151d; --surface: #15212c; --ink: #e4ebf2; --muted: #93a4b5; --line: #263646;
+    --accent: #ef5a5f; --pass: #5b9be0; --stay: #7e9bb8; --drive: #3b5068;
+    --good: #4cc38a; --warn: #e3a447; --sign: #1c2b39; --sign-fg: #e4ebf2;
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #0d151d; --surface: #15212c; --ink: #e4ebf2; --muted: #93a4b5; --line: #263646;
+  --accent: #ef5a5f; --pass: #5b9be0; --stay: #7e9bb8; --drive: #3b5068;
+  --good: #4cc38a; --warn: #e3a447; --sign: #1c2b39; --sign-fg: #e4ebf2;
+  color-scheme: dark;
+}
+body { background: var(--bg); color: var(--ink); font-family: var(--font-body); font-size: 16px; line-height: 1.5; }
+.wrap { max-width: 1040px; margin: 0 auto; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); padding-block: 28px 56px; display: grid; gap: 44px; }
+h1, h2, h3 { font-family: var(--font-display); text-wrap: balance; margin: 0; line-height: 1.1; }
+h2 { font-size: 1.9rem; font-weight: 700; }
+h3 { font-size: 1.35rem; font-weight: 600; }
+p { margin: 0; }
+a { color: var(--pass); text-underline-offset: 2px; }
+a:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.label { font-family: var(--font-display); text-transform: uppercase; letter-spacing: .08em; font-size: .8rem; font-weight: 600; color: var(--muted); }
+.num { font-variant-numeric: tabular-nums; }
+.est { color: var(--warn); font-size: .8em; margin-left: 2px; }
+
+.sign { background: var(--sign); color: var(--sign-fg); border-radius: 6px; padding: 22px 24px; display: grid; gap: 14px; border-left: 10px solid var(--accent); }
+.sign h1 { font-size: clamp(2.2rem, 6vw, 3.4rem); font-weight: 700; letter-spacing: .01em; }
+.sign .meta { display: flex; flex-wrap: wrap; gap: 8px 22px; font-family: var(--font-display); font-size: 1.1rem; }
+.sign .meta span { white-space: nowrap; }
+.sign .meta b { color: var(--accent); font-weight: 700; }
+.intro { max-width: 68ch; color: var(--muted); }
+
+.section { display: grid; gap: 18px; }
+.legend { display: flex; flex-wrap: wrap; gap: 6px 18px; font-size: .9rem; color: var(--muted); }
+.legend i { display: inline-block; width: 12px; height: 12px; border-radius: 2px; margin-right: 6px; vertical-align: -1px; }
+.rank { display: grid; gap: 10px; }
+.row { display: grid; grid-template-columns: minmax(0, 210px) minmax(0, 1fr) 92px; gap: 14px; align-items: center; }
+.row .name { font-family: var(--font-display); font-size: 1.2rem; font-weight: 600; line-height: 1.15; }
+.row .name small { display: block; font-family: var(--font-body); font-size: .8rem; font-weight: 400; color: var(--muted); }
+.bar { display: flex; height: 26px; border-radius: 3px; overflow: hidden; background: var(--surface); border: 1px solid var(--line); }
+.bar span { display: block; height: 100%; }
+.bar .p { background: var(--pass); } .bar .s { background: var(--stay); } .bar .d { background: var(--drive); }
+.row .total { text-align: right; font-family: var(--font-display); font-size: 1.35rem; font-weight: 700; }
+.row .total small { display: block; font-family: var(--font-body); font-size: .78rem; font-weight: 400; color: var(--muted); }
+.flag { color: var(--warn); }
+.axis { display: grid; grid-template-columns: minmax(0, 210px) minmax(0, 1fr) 92px; gap: 14px; }
+.axis div { display: flex; justify-content: space-between; font-size: .75rem; color: var(--muted); }
+@media (max-width: 640px) {
+  .row, .axis { grid-template-columns: minmax(0, 1fr) 80px; }
+  .row .bar { grid-column: 1 / -1; grid-row: 2; }
+  .axis { display: none; }
+}
+
+.table-wrap { overflow-x: auto; border: 1px solid var(--line); border-radius: 6px; background: var(--surface); }
+table { border-collapse: collapse; width: 100%; min-width: 760px; font-size: .95rem; }
+th, td { padding: 10px 12px; text-align: left; border-bottom: 1px solid var(--line); vertical-align: top; }
+th { font-family: var(--font-display); text-transform: uppercase; letter-spacing: .06em; font-size: .8rem; color: var(--muted); font-weight: 600; }
+td.r, th.r { text-align: right; font-variant-numeric: tabular-nums; }
+tr:last-child td { border-bottom: 0; }
+td strong { font-family: var(--font-display); font-size: 1.1rem; }
+
+.areas { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 16px; }
+.area { background: var(--surface); border: 1px solid var(--line); border-radius: 6px; padding: 18px; display: grid; gap: 10px; align-content: start; min-width: 0; }
+.area header { display: flex; justify-content: space-between; align-items: baseline; gap: 10px; }
+.chips { display: flex; flex-wrap: wrap; gap: 6px; }
+.chip { font-size: .8rem; padding: 2px 8px; border-radius: 999px; border: 1px solid var(--line); color: var(--muted); white-space: nowrap; }
+.chip.good { border-color: var(--good); color: var(--good); }
+.chip.warn { border-color: var(--warn); color: var(--warn); }
+.area ul { margin: 0; padding-left: 18px; display: grid; gap: 4px; font-size: .93rem; }
+.area .facts { font-size: .93rem; color: var(--muted); }
+.maps { display: flex; flex-wrap: wrap; gap: 8px; }
+.maps a { display: inline-flex; align-items: center; gap: 6px; font-size: .88rem; font-weight: 500; text-decoration: none; padding: 5px 10px; border: 1px solid var(--pass); border-radius: 4px; }
+.maps a:hover { background: var(--pass); color: var(--surface); }
+.maps a::before { content: ""; width: 10px; height: 10px; border-radius: 50%; background: currentColor; opacity: .8; }
+.maps a.off::before { border-radius: 1px; transform: rotate(45deg); }
+
+.note { border-left: 4px solid var(--warn); padding: 10px 14px; background: var(--surface); border-radius: 0 6px 6px 0; max-width: 72ch; }
+.assume { display: grid; gap: 8px; max-width: 72ch; color: var(--muted); font-size: .95rem; }
+.assume ul { margin: 0; padding-left: 18px; display: grid; gap: 4px; }
+.sources { font-size: .85rem; color: var(--muted); columns: 2 280px; column-gap: 28px; padding-left: 18px; margin: 0; }
+.sources li { break-inside: avoid; margin-bottom: 4px; }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<header class="sign">
+  <span class="label" style="color:var(--sign-fg);opacity:.75">Freiberg → Alpen · 4 Personen · 1 Auto</span>
+  <h1>Skiwoche 17.–23. Dezember 2026</h1>
+  <div class="meta">
+    <span>6 Nächte</span><span>5 Skitage (18.–22.12.)</span><span>Budget Skipass <b>250–300 €</b></span><span>Stand 08.12.2026</span>
+  </div>
+</header>
+
+<p class="intro">Sieben Skigebiete im Vergleich: was die Woche pro Person kostet, wenn man den 5-Tage-Skipass, die günstigste freie Unterkunft für genau diese Daten und die Fahrt zusammenrechnet. In den meisten Gebieten endet die Vorsaison am 18.12., der erste Skitag. Österreich rechnet dann einen tageweisen Mischpreis, Livigno den Preis der Periode mit den meisten Tagen. Preise mit <span class="est">≈</span> sind geschätzt, weil die Regel nicht veröffentlicht ist.</p>
+
+<section class="section" aria-labelledby="h-rank">
+  <h2 id="h-rank">Gesamtkosten pro Person</h2>
+  <div class="legend">
+    <span><i style="background:var(--pass)"></i>Skipass 5 Tage</span>
+    <span><i style="background:var(--stay)"></i>Unterkunft 6 Nächte</span>
+    <span><i style="background:var(--drive)"></i>Fahrt (Sprit, Maut, Vignette)</span>
+  </div>
+  <div class="rank" id="rank"></div>
+  <div class="axis" aria-hidden="true"><span></span><div><span>0 €</span><span>250 €</span><span>500 €</span><span>750 €</span><span>1.000 €</span></div><span></span></div>
+</section>
+
+<section class="section" aria-labelledby="h-table">
+  <h2 id="h-table">Alle Zahlen</h2>
+  <div class="table-wrap">
+    <table>
+      <thead><tr>
+        <th>Gebiet</th><th class="r">Pisten-km</th><th>Höhe</th><th class="r">Skipass</th><th class="r">Unterkunft p. P.</th><th class="r">Fahrt p. P.</th><th class="r">Summe p. P.</th><th class="r">Summe 4 Pers.</th><th>Fahrzeit</th>
+      </tr></thead>
+      <tbody id="tbody"></tbody>
+    </table>
+  </div>
+</section>
+
+<section class="section" aria-labelledby="h-areas">
+  <h2 id="h-areas">Die Gebiete im Einzelnen</h2>
+  <p class="intro">Unter jedem Gebiet stehen die Lift- und Pistenpläne. Runde Markierung: interaktiver Plan auf skiresort.com. Raute: offizieller Plan des Skigebiets.</p>
+  <div class="areas" id="areas"></div>
+</section>
+
+<section class="section" aria-labelledby="h-bormio">
+  <h2 id="h-bormio">Eure Bormio-Favoriten</h2>
+  <p class="note">Für 17.–23.12. sind eure Airbnb-Funde günstiger als alles, was Booking zeigt. Beim Bormio-Skipass ist offen, ob ab dem 18.12. noch der Promo-Preis gilt: Zählt der erste Tag, sind es 189 €, zählt die Mehrheit der Tage, 244 €. Gerechnet ist mit 244 €. Vor dem Kauf im Shop mit Datum prüfen.</p>
+  <div class="table-wrap">
+    <table style="min-width:560px">
+      <thead><tr><th>Unterkunft</th><th>Ort</th><th class="r">17.–23.12. (6 N.)</th><th class="r">p. P.</th><th>Hinweis</th></tr></thead>
+      <tbody>
+        <tr><td><a href="https://www.airbnb.de/rooms/2642701">Wohnung nahe Bormio</a><br><span class="label">Airbnb · 1 SZ, 4 Betten</span></td><td>Oga</td><td class="r"><strong>569 €</strong></td><td class="r">142 €</td><td>günstigste, Superhost</td></tr>
+        <tr><td><a href="https://www.airbnb.de/rooms/782633093085368468">Zweizimmerwohnung</a><br><span class="label">Airbnb · bis 5 Gäste</span></td><td>Cepina</td><td class="r"><strong>640 €</strong></td><td class="r">160 €</td><td>Preis reduziert von 744 €</td></tr>
+        <tr><td><a href="https://www.booking.com/hotel/it/chalet-stelle-di-neve-bormio.de.html">Chalet Stelle di Neve</a><br><span class="label">Booking · 1 SZ, 65 m²</span></td><td>Bormio</td><td class="r"><strong>767 €</strong></td><td class="r">192 €</td><td>1 km zum Lift, 8,8 Bewertung</td></tr>
+        <tr><td><a href="https://www.airbnb.de/rooms/1614533941716143113">San Pietro Mountain Flat</a><br><span class="label">Airbnb / Booking · 1 SZ</span></td><td>San Pietro</td><td class="r"><strong>656 €</strong></td><td class="r">164 €</td><td>Airbnb; bei Booking 714 €</td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<section class="assume" aria-labelledby="h-assume">
+  <h2 id="h-assume" style="color:var(--ink)">So ist gerechnet</h2>
+  <ul>
+    <li>Ein Auto für 4 Personen, 7 l/100 km, 2,20 €/l. Hin- und Rückfahrt plus tägliche Fahrten zum Lift.</li>
+    <li>Österreich-Vignette 10 Tage 12,80 €. Für Livigno und Bormio dazu Munt-la-Schera-Tunnel 35 CHF hin und zurück (online), abzüglich ca. 30 € Ersparnis durch zollfreies Tanken in Livigno.</li>
+    <li>Skipass: Erwachsenenpreis für 5 Tage ab 18.12., online wo günstiger. Kaunertal gibt es nur als „5 in 6“, online ab 249 € (dynamisch, nicht stornierbar).</li>
+    <li>Unterkunft: günstigstes freies Angebot für 4 Erwachsene vom 17.–23.12. (Booking ohne Login, Airbnb, Stand 08.12.). Mit Booking-Login oft 10–15 % weniger. Kurtaxe und Endreinigung können noch dazukommen. Die Verfügbarkeit ist knapp, in Pfunds war schon 91 % ausgebucht.</li>
+    <li>Fahrzeiten mit realistischem Verkehr, keine Pausen. Bormio und Livigno liegen über der 8–9-Stunden-Grenze.</li>
+    <li>Seit dem 26.11. gab es nirgends Neuschnee. Vor der Abfahrt Schneebericht und Webcams prüfen.</li>
+  </ul>
+</section>
+
+<section class="section" aria-labelledby="h-src">
+  <h2 id="h-src">Quellen</h2>
+  <ol class="sources">
+    <li><a href="https://merano-suedtirol.secure.consisto.net/media/e6f77ead-445c-4d5b-8ef8-229e5434dd28/einzeltarife-2lsa.pdf">Tarife Zwei-Länder-Skiarena 2026/27</a></li>
+    <li><a href="https://www.oetztal.com/en/activities/winter/skiing-snowboarding/hochoetz-ski-area/skipass-prices/winter-2026-2027">Skipass Hochoetz-Kühtai 2026/27</a></li>
+    <li><a href="https://livigno.eu/en/skipass-online">Skipass Livigno</a></li>
+    <li><a href="https://www.skipasslivigno.com/en/alta-valtellina-skipass">Alta Valtellina Pass</a></li>
+    <li><a href="https://www.bormioski.eu/en/bormio-skipass/">Bormio Skipass</a></li>
+    <li><a href="https://www.serfaus-fiss-ladis.at/en/winter-holiday/ski-pass-prices-season-times/ski-pass-calculator">Serfaus-Fiss-Ladis Skipassrechner</a></li>
+    <li><a href="https://www.kaunertaler-gletscher.at/media/01_gletscher_2026_2027.pdf">Kaunertaler Gletscher Preise 2026/27</a></li>
+    <li><a href="https://www.ski-obertauern.at/en/ski-pass/ski-pass-prices">Obertauern Skipasspreise</a></li>
+    <li><a href="https://valtellinamobile.it/tunnel-livigno-prezzi-2026/">Tunnel Munt la Schera Maut</a></li>
+    <li><a href="https://www.oeamtc.at/thema/maut-vignette/vignette-fuer-oesterreich-2026-82638237">ÖAMTC Vignette 2026</a></li>
+    <li><a href="https://www.schneehoehen.de/skigebiete/schneebericht/nauders-bergkastel">Schneebericht Nauders</a></li>
+    <li><a href="https://www.schneehoehen.de/skigebiete/schneebericht/kuehtai">Schneebericht Kühtai</a></li>
+    <li><a href="https://www.schneehoehen.de/skigebiete/schneebericht/livigno">Schneebericht Livigno</a></li>
+    <li><a href="https://www.skiresort.com/en/">skiresort.com Pistenpläne</a></li>
+  </ol>
+</section>
+
+</div>
+
+<script>
+const SR = s => `https://www.skiresort.com/en/ski-resort/${s}/trail-map/`;
+const areas = [
+  { name: "Bormio + S. Caterina", short: "Italien · Lombardei", km: "≈ 85", alt: "1.225–3.012 m", pass: 244, passEst: true, stay: 142, drive: 68, time: "9,5–10 h", over: true,
+    chips: [["Pass 189–244 €", "warn"], ["über Fahrzeit-Limit", "warn"], ["günstigste Woche", "good"]],
+    facts: "Bormio-Skipass gilt auch in Santa Caterina. Der Alta-Valtellina-Pass mit Livigno kostet für diese Tage 319 €. Anfahrt über Ofenpass, Livigno und Foscagno.",
+    stays: [["Wohnung in Oga (Airbnb)", "https://www.airbnb.de/rooms/2642701", "569 €"], ["Zweizimmerwohnung Cepina (Airbnb)", "https://www.airbnb.de/rooms/782633093085368468", "640 €"], ["San Pietro Mountain Flat (Airbnb)", "https://www.airbnb.de/rooms/1614533941716143113", "656 €"]],
+    maps: [["Bormio", SR("bormio-cima-bianca")], ["Santa Caterina", SR("santa-caterina-valfurva")], ["Offizielle Karte", "https://www.bormio.eu/en/brochure/skiing-map-summer-and-winter", true]] },
+  { name: "Kaunertal + Pitztal", short: "Österreich · Tirol", km: "100+", alt: "1.350–3.440 m", pass: 249, passEst: true, stay: 232, drive: 63, time: "≈ 7,5 h",
+    chips: [["zwei Gletscher", "good"], ["Online-Preis „ab“", "warn"], ["kein Saisonwechsel", "good"]],
+    facts: "Kaunertal-Pass „5 in 6“, gilt auch am Pitztaler Gletscher und Rifflsee. Einheitstarif die ganze Saison, Kasse 355 €. Weite Wege vom Tal zum Gletscher.",
+    stays: [["Haus Deutschmann, Wenns (2 SZ)", "https://www.booking.com/hotel/at/haus-deutschmann.de.html", "928 €"], ["Chalet Auszeit, Arzl (2 SZ)", "https://www.booking.com/hotel/at/chalet-auszeit.de.html", "986 €"], ["Apart Bair, Wenns (2 SZ)", "https://www.booking.com/hotel/at/apart-bair.de.html", "996 €"]],
+    maps: [["Kaunertaler Gletscher", SR("kaunertal-glacier-kaunertaler-gletscher")], ["Pitztaler Gletscher", SR("pitztal-glacier-pitztaler-gletscher")]] },
+  { name: "Nauders + Schöneben + Watles", short: "Österreich / Südtirol", km: "≈ 150", alt: "1.400–2.850 m", pass: 238, passEst: true, stay: 264, drive: 59, time: "8–8,5 h",
+    chips: [["Pass 190–289 €", "warn"], ["Nauders öffnet 11.12.", ""], ["50 cm am Berg", ""]],
+    facts: "Mehrtagespass gilt in allen drei Gebieten der Zwei-Länder-Skiarena. Ob ab dem 18.12. noch der Winterstart-Tarif gilt, ist nicht veröffentlicht. Ab 19.12. online ab 250 €.",
+    stays: [["Haus Alexander, Pfunds", "https://www.booking.com/hotel/at/haus-alexander-pfunds.de.html", "1.055 €"], ["Ferienwohnung Haus Fliri, bei Graun (eng)", "https://www.booking.com/hotel/it/ferienwohnung-haus-fliri.de.html", "1.009 €"], ["Hochegghof, St. Valentin (2 SZ)", "https://www.booking.com/hotel/it/hochegghof.de.html", "1.281 €"]],
+    maps: [["Nauders Bergkastel", SR("nauders-am-reschenpass-bergkastel")]] },
+  { name: "Obertauern", short: "Österreich · Salzburg", km: "≈ 100", alt: "1.630–2.313 m", pass: 291, stay: 252, drive: 61, time: "≈ 6,5 h",
+    chips: [["kein Saisonwechsel", "good"], ["80 von 100 km offen", "good"], ["kürzeste Anfahrt", "good"]],
+    facts: "Alle 5 Tage liegen in Saison B, fester Preis. Schneesicherstes Nicht-Gletschergebiet im Salzburger Land.",
+    stays: [["Hoellerhof basic, Radstadt (2 SZ)", "https://www.booking.com/hotel/at/hoellerhof-basic.de.html", "1.007 €"], ["Hubergut Appartements, Radstadt (2 SZ)", "https://www.booking.com/hotel/at/pension-hubergut.de.html", "1.036 €"], ["Arlerhof, Untertauern (näher dran)", "https://www.booking.com/hotel/at/arlerhof.de.html", "1.266 €"]],
+    maps: [["Obertauern", SR("obertauern")]] },
+  { name: "Kühtai–Hochoetz", short: "Österreich · Tirol", km: "≈ 88", alt: "820–2.520 m", pass: 290, passEst: true, stay: 274, drive: 57, time: "7–7,5 h",
+    chips: [["Mischpreis", "warn"], ["60 von 88 km offen", "good"], ["40–46 cm am Berg", ""]],
+    facts: "Mischpreis aus 1 Tag Vorsaison und 4 Tagen Topsaison. Pass gilt in beiden Gebieten, kostenloser Skibus Ochsengarten–Kühtai.",
+    stays: [["Apartment Anna, Umhausen (2 SZ)", "https://www.booking.com/hotel/at/apartment-ferienwohnung-anna.de.html", "1.097 €"], ["Fernerblick, Gries im Sellrain", "https://www.booking.com/hotel/at/fernerblick.de.html", "1.107 €"], ["Apart AlpinZeit, Sautens (nah an Hochoetz)", "https://www.booking.com/hotel/at/apart-alpinzeit.de.html", "1.176 €"]],
+    maps: [["Kühtai", SR("kuehtai")], ["Hochoetz", SR("hochoetz-oetz")]] },
+  { name: "Livigno", short: "Italien · Lombardei", km: "≈ 115", alt: "1.816–2.798 m", pass: 303.5, stay: 312, drive: 65, time: "9–10 h", over: true,
+    chips: [["kein Promo-Preis mehr", "warn"], ["75 von 115 km offen", "good"], ["über Fahrzeit-Limit", "warn"]],
+    facts: "Es zählt die Preisperiode mit den meisten Tagen, ab 18.12. also schon Hauptsaison. Zollfrei tanken. Forcola ist wintergesperrt.",
+    stays: [["Appartamenti Formula Roulette", "https://www.booking.com/hotel/it/rulette-appartamenti-livigno.de.html", "1.248 €"], ["Bait Nof", "https://www.booking.com/hotel/it/bait-nof-livigno.de.html", "1.386 €"], ["Casa Al Rin, Valdidentro (40 min)", "https://www.booking.com/hotel/it/casa-al-rin.de.html", "900 €"]],
+    maps: [["Livigno", SR("livigno")], ["Offizielle Karten", "https://www.skipasslivigno.com/en/maps", true]] },
+  { name: "Serfaus-Fiss-Ladis", short: "Österreich · Tirol", km: "≈ 200", alt: "1.200–2.828 m", pass: 329, stay: 421, drive: 51, time: "≈ 7,5 h",
+    chips: [["Mischpreis mit Gästekarte", "warn"], ["84 km offen", "good"], ["Unterkunft teuer", "warn"]],
+    facts: "Preis per offiziellem Rechner geprüft. Gästekarte nur bei Unterkunft in Serfaus, Fiss oder Ladis, ohne Karte 353,50 €.",
+    stays: [["Blockhaus Kathrein, Ladis (2 SZ)", "https://www.booking.com/hotel/at/blockhaus.de.html", "1.685 €"], ["wolf.tirol, Ladis", "https://www.booking.com/hotel/at/georgs-appartements.de.html", "2.068 €"], ["Luxapart Haus 2, Ladis", "https://www.booking.com/hotel/at/luxapart-haus-2-ladis.de.html", "2.219 €"]],
+    maps: [["Live-Pistenplan (offiziell)", "https://www.serfaus-fiss-ladis.at/en/winter/piste-map", true], ["Serfaus-Fiss-Ladis", SR("serfaus-fiss-ladis")]] }
+];
+
+const eur = v => v.toLocaleString("de-DE", { maximumFractionDigits: 2, minimumFractionDigits: v % 1 ? 2 : 0 }) + " €";
+const round = v => Math.round(v);
+const SCALE = 1000;
+const EST = '<span class="est" title="geschätzt">≈</span>';
+const el = (tag, cls, html) => { const n = document.createElement(tag); if (cls) n.className = cls; if (html !== undefined) n.innerHTML = html; return n; };
+
+const sorted = areas.map(a => ({ ...a, total: a.pass + a.stay + a.drive })).sort((a, b) => a.total - b.total);
+const rank = document.getElementById("rank");
+const tbody = document.getElementById("tbody");
+const cards = document.getElementById("areas");
+
+sorted.forEach(a => {
+  const est = a.passEst ? EST : "";
+  const row = el("div", "row");
+  row.appendChild(el("div", "name", `${a.name}${a.over ? ' <span class="flag" title="über Fahrzeit-Limit">⚠</span>' : ""}<small>${a.short} · ${a.time}</small>`));
+  const bar = el("div", "bar");
+  bar.setAttribute("role", "img");
+  bar.setAttribute("aria-label", `Skipass ${eur(a.pass)}, Unterkunft ${eur(a.stay)}, Fahrt ${eur(a.drive)}`);
+  [["p", a.pass], ["s", a.stay], ["d", a.drive]].forEach(([c, v]) => { const s = el("span", c); s.style.width = (v / SCALE * 100) + "%"; s.title = eur(v); bar.appendChild(s); });
+  row.appendChild(bar);
+  row.appendChild(el("div", "total num", `${eur(round(a.total))}${est}<small>${eur(round(a.total * 4))} für 4</small>`));
+  rank.appendChild(row);
+
+  const tr = el("tr");
+  tr.innerHTML = `<td><strong>${a.name}</strong></td><td class="r">${a.km}</td><td>${a.alt}</td><td class="r">${eur(a.pass)}${est}</td><td class="r">${eur(a.stay)}</td><td class="r">${eur(a.drive)}</td><td class="r"><strong>${eur(round(a.total))}</strong></td><td class="r">${eur(round(a.total * 4))}</td><td${a.over ? ' style="color:var(--warn)"' : ""}>${a.time}</td>`;
+  tbody.appendChild(tr);
+
+  const card = el("article", "area");
+  card.appendChild(el("header", "", `<h3>${a.name}</h3><span class="num" style="font-family:var(--font-display);font-size:1.3rem;font-weight:700">${eur(round(a.total))}</span>`));
+  card.appendChild(el("div", "chips", a.chips.map(([t, c]) => `<span class="chip ${c}">${t}</span>`).join("")));
+  card.appendChild(el("p", "facts", `${a.km} km · ${a.alt} · Skipass ${eur(a.pass)}${est}. ${a.facts}`));
+  card.appendChild(el("span", "label", "Lift- und Pistenpläne"));
+  card.appendChild(el("div", "maps", a.maps.map(([t, u, off]) => `<a class="${off ? "off" : ""}" href="${u}">${t}</a>`).join("")));
+  card.appendChild(el("span", "label", "Günstigste freie Unterkünfte, 4 Pers., 6 Nächte"));
+  card.appendChild(el("ul", "", a.stays.map(([n, u, p]) => `<li><a href="${u}">${n}</a> · <span class="num">${p}</span></li>`).join("")));
+  cards.appendChild(card);
+});
+</script>
+</body>
+</html>
